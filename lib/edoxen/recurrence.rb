@@ -5,7 +5,7 @@ module Edoxen
   # time intervals. QUERYABLE (each BYxxx part is its own attribute).
   #
   # Round-trip to/from ISO 8601-2 wire string is handled by adapters
-  # in ReferenceData (NOT hand-rolled to_h — declared via lutaml-model
+  # in ReferenceData (NOT hand-rolled to_h — declared via lutaml
   # mapping).
   class Recurrence < Lutaml::Model::Serializable
     attribute :freq, :string, values: Enums::RECURRENCE_FREQ

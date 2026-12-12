@@ -22,7 +22,7 @@ standards bodies (ISO/TC 154, CIPM, OIML, etc.). It provides:
 
 ### Loading
 
-`lib/edoxen.rb` configures `Lutaml::Model::Config` and `autoload`s every
+`lib/edoxen.rb` `autoload`s every
 constant defined under `Edoxen::...` from its native file. **No
 `require_relative` is used anywhere in this gem.** Cross-references between
 model classes resolve through Ruby autoload (works for circular references
@@ -38,7 +38,7 @@ There are three descriptions of the same data, and they must agree:
 
 1. **`lib/edoxen/*.rb`** — Ruby model. Attribute declarations + `key_value`
    `map` blocks drive (de)serialization. The model is permissive about
-   field names and tolerant of unknown fields (lutaml-model drops them
+   field names and tolerant of unknown fields (lutaml drops them
    silently) — the schema is the strict source.
 2. **`schema/edoxen.yaml`** — JSON-Schema (draft-07). Used by
    `SchemaValidator`. Adds `additionalProperties: false`, `required`,
@@ -158,7 +158,7 @@ mkdir -p /tmp/out && bundle exec exe/edoxen normalize "spec/fixtures/*.yaml" --o
 - **No `double()` in specs** — use real `Edoxen::*` instances and fixture files.
 - **Serialization is framework-only.** Never hand-roll `to_h` / `from_h` /
   `to_yaml` / `from_yaml` / `to_json` / `from_json` on a model class. Declare
-  `attribute` only — lutaml-model auto-emits an identity map for each
+  `attribute` only — lutaml auto-emits an identity map for each
   attribute when no `key_value` block is present. Add a `key_value do … end`
   block with `map "wire_name", to: :attr` only when the wire name differs
   from the attribute name.

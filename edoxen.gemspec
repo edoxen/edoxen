@@ -13,7 +13,7 @@ Gem::Specification.new do |spec|
     Edoxen provides a Ruby library for working with a generic meeting/decision
     model, allowing users to create, manipulate, and serialize meeting, agenda,
     motion, voting, and decision data in a structured format. Built on top of
-    the lutaml-model serialization framework, with profile-based customization
+    the lutaml serialization framework, with profile-based customization
     (ISO 8601-2 §15) for domain-specific extensions.
   HEREDOC
 

@@ -10,7 +10,7 @@ require "spec_helper"
 #
 # Per CLAUDE.md, no model class hand-rolls (de)serialization; the
 # `extensions` attribute and its `MeetingExtension` collection type
-# drive everything via lutaml-model. This shared example is the
+# drive everything via lutaml. This shared example is the
 # regression net for that invariant.
 #
 # v2.1 changes (TODO.refactor/47):

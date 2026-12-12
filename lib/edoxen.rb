@@ -2,13 +2,6 @@
 
 require "lutaml/model"
 
-# Configure the lutaml-model serialization framework used throughout the
-# Edoxen information-model gem.
-Lutaml::Model::Config.configure do |c|
-  c.yaml_adapter_type = :standard_yaml
-  c.json_adapter_type = :standard_json
-end
-
 module Edoxen
   # Autoload every constant defined under the Edoxen namespace from its
   # native `lib/edoxen/<name>.rb` file. This is the only place where file

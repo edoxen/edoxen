@@ -21,7 +21,7 @@ RSpec.describe Edoxen::DecisionDate do
       end
     end
 
-    it "preserves non-enum type strings (lutaml-model is permissive at write time)" do
+    it "preserves non-enum type strings (lutaml is permissive at write time)" do
       rd = described_class.from_yaml(YAML.dump(
                                        "date" => "2024-01-15", "type" => "funky-new-date-type"
                                      ))

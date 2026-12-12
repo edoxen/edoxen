@@ -13,7 +13,7 @@ RSpec.describe Edoxen::Declaration do
       end
     end
 
-    it "does not enforce kind at construction time (lutaml-model is permissive)" do
+    it "does not enforce kind at construction time (lutaml is permissive)" do
       d = described_class.new(kind: "not-a-declaration-kind")
       expect(d.kind).to eq("not-a-declaration-kind")
     end

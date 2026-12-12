@@ -57,7 +57,7 @@ SCHEMA_MODEL_BINDINGS = {
 }.freeze
 
 # ExtensionAttribute uses camelCase wire names (intValue, floatValue,
-# ...) via lutaml-model's `map "intValue", to: :integer_value`. The
+# ...) via lutaml's `map "intValue", to: :integer_value`. The
 # Ruby attribute names are snake_case; the schema property names are
 # the wire names. Skip the strict name-equality check for this one
 # class — its attribute-to-property mapping is intentionally lossy

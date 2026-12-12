@@ -25,7 +25,7 @@ require "set"
 MODELS_DIR = Pathname.new(__dir__).parent.parent.parent.join("edoxen-model", "models")
 LUTAML_FILES = Dir.glob(MODELS_DIR.join("*.lutaml"))
 
-# LutaML primitive type name → lutaml-model Ruby primitive class.
+# LutaML primitive type name → lutaml Ruby primitive class.
 # Class-reference types (e.g. `DecisionDate`) are passed through as
 # `Edoxen::<Name>` directly.
 LUTAML_PRIMITIVE_RUBY = {
@@ -70,7 +70,7 @@ SUPERSEDED_FILES = PARSED_FILES.select { |f| f[:superseded] }.map { |f| f[:basen
 LUTAML_ENUM_NAMES = PARSED_FILES.flat_map { |f| f[:enums].map(&:name) }.uniq.to_set.freeze
 
 # Resolve a LutaML type name to the expected Ruby type object:
-#   - Primitive ("String", "Integer", ...) → lutaml-model Type class.
+#   - Primitive ("String", "Integer", ...) → lutaml Type class.
 #   - Enum name → `:enum` sentinel (skip — covered by enum sync).
 #   - Anything else → the matching `Edoxen::<Name>` class constant.
 # Returns `nil` if the resolution fails (the spec example will then
@@ -196,7 +196,7 @@ RSpec.describe "LutaML <-> Ruby sync" do
 
             actual = ruby_attr.type
 
-            # lutaml-model returns either a Type::<Primitive> class or
+            # lutaml returns either a Type::<Primitive> class or
             # the referenced model class itself. Compare by identity.
             expect(actual).to eq(expected_ruby_type),
                               "Attribute #{lutaml_class.name}.#{attr.name} type mismatch: " \

@@ -9,7 +9,7 @@ RSpec.describe Edoxen::DateTimeRange do
       "end" => "2026-07-14T11:30:00+00:00"
     }
     r = described_class.from_yaml(YAML.dump(payload))
-    # lutaml-model's :date_time type returns DateTime instances.
+    # lutaml's :date_time type returns DateTime instances.
     expect(r.start).to eq(DateTime.new(2026, 7, 14, 9, 0, 0, "+00:00"))
     expect(r.end).to eq(DateTime.new(2026, 7, 14, 11, 30, 0, "+00:00"))
 

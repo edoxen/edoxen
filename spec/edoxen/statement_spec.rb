@@ -13,7 +13,7 @@ RSpec.describe Edoxen::Statement do
       end
     end
 
-    it "does not enforce kind at construction time (lutaml-model is permissive)" do
+    it "does not enforce kind at construction time (lutaml is permissive)" do
       # The `values:` constraint is enforced at serialization time, not
       # at .new time. Construction accepts any string; the schema is
       # the strict source.

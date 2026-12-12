@@ -14,7 +14,7 @@ bodies (UK Hansard, HK LegCo, US Congress), technical community meetings
 (IETF, W3C, Apache), academic conferences (Crossref-registered),
 corporate boards, and generic web/virtual meetings.
 
-Built on top of the https://github.com/lutaml/lutaml[lutaml-model]
+Built on top of the https://github.com/lutaml/lutaml[lutaml]
 serialization framework. The information model is defined in
 https://github.com/edoxen/edoxen-model/tree/main/models[LutaML UML files]
 (one `.lutaml` per concept); this gem mirrors that model exactly —
@@ -443,12 +443,12 @@ HK LegCo profile example] for a real-world reference.
 
 == Architecture
 
-* `lib/edoxen.rb` is the single entry-point. It configures
-  `Lutaml::Model::Config` and `autoload`s every model class and service.
+* `lib/edoxen.rb` is the single entry-point. It `autoload`s every
+  model class and service.
   No `require_relative` in library code — cross-references resolve
   through Ruby autoload.
 * Each model lives in its own file under `lib/edoxen/`. Models declare
-  `attribute` only — `lutaml-model` auto-emits an identity map (wire
+  `attribute` only — `lutaml` auto-emits an identity map (wire
   name = snake_case attribute name) when no explicit `key_value` block
   is present.
 * `lib/edoxen/enums.rb` is the single source of truth for every enum
@@ -560,7 +560,7 @@ Follow the rules in `CLAUDE.md`:
 
 * All public methods have specs.
 * Specs use real model instances — never `double()`.
-* Serialization goes through `lutaml-model` only — no hand-rolled
+* Serialization goes through `lutaml` only — no hand-rolled
   `to_h`, `from_h`, `to_yaml`, or `to_json` on a model class. Declare
   `attribute`; the wire map is auto-emitted.
 * Schema and Ruby must agree on enum values *and* on property shape.

@@ -14,3 +14,4 @@ Gemfile.lock
 # Local TODO / planning notes — never commit
 TODO.*/
 *.gem
+kimi-export-session_*.md

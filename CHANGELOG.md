@@ -7,6 +7,39 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.8.6] — 2026-12-14
+
+### Changed
+
+* Removed the process-wide `Lutaml::Model::Config` adapter pin
+  (`yaml_adapter_type = :standard_yaml`, `json_adapter_type =
+  :standard_json`) from `lib/edoxen.rb`. `lutaml` 0.12.x resolves YAML
+  and JSON to `:standard` by default, and a library-level pin
+  overrides the host application's adapter choice process-wide.
+* `Gemfile`: dropped the pre-release `github: "metanorma/unlocode"`
+  override; `unlocodes` 0.3.1 (depends on `lutaml ~> 0.12.0`) is
+  consumed from RubyGems.
+* Renamed remaining `lutaml-model` references in the gemspec
+  description, README, CLAUDE.md, and code/spec comments to `lutaml`.
+
+### Fixed
+
+* `.github/workflows/rake.yml` now passes the `EDOXEN_CI_PAT_TOKEN`
+  org secret to the `tests-passed` repository dispatch — the
+  `METANORMA_CI_PAT_TOKEN` secret does not exist in the `edoxen` org —
+  and the stale Cimas header comment is removed.
+
+## [0.8.5] — 2026-12-12
+
+### Changed
+
+* Dependency `lutaml-model` (`~> 0.7`) replaced by `lutaml`
+  (`~> 0.12.0`), the renamed continuation of the same gem. The
+  `Lutaml::Model` namespace and `require "lutaml/model"` are
+  unchanged.
+
+## [0.8.4] — 2026-07-22
+
 ### Changed
 
 * `Edoxen::EntityResolver` no longer duck-types its scoped-collection
